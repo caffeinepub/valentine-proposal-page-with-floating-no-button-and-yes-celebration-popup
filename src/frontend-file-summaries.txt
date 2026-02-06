@@ -1,0 +1,7 @@
+{
+  "frontend/src/App.tsx": "Main application entry point that renders the ValentineProposalPage component as the sole view.",
+  "frontend/src/components/ValentineProposalPage.tsx": "Complete Valentine's Day proposal page with animated floating \"No\" button, celebration overlay on \"Yes\" click, and modal dialog with the love note.",
+  "frontend/src/components/CelebrationOverlay.tsx": "Celebration overlay component that renders 30 animated floating hearts with randomized positions, delays, and sizes.",
+  "frontend/src/index.css": "Global styles with Valentine-themed OKLCH color palette (rose/pink/red tones) for both light and dark modes, plus custom float-up animation keyframes for hearts.",
+  "frontend/tailwind.config.js": "Tailwind configuration with extended theme settings and custom font family stack."
+}

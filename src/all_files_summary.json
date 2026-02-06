@@ -1,0 +1,16 @@
+{
+  "backend/main.mo": "Empty Motoko actor definition.",
+  "feature_evidence.json": "Feature evidence report mapping Valentine UI features to related source files and components.",
+  "frontend-file-summaries.txt": "Lists brief summaries of key frontend files for reference.",
+  "frontend/index.css": "Tailwind base and theme variables defining a rose‑themed palette for light and dark modes.",
+  "frontend/index.html": "HTML entry page mounting the React app via main.tsx.",
+  "frontend/src/App.tsx": "Renders the ValentineProposalPage component as the entire app.",
+  "frontend/src/components/CelebrationOverlay.tsx": "Generates 30 animated floating hearts with randomized position, delay, and size.",
+  "frontend/src/components/ValentineProposalPage.tsx": "Main Valentine proposal UI with moving No button, Yes celebration, and modal message.",
+  "frontend/src/hooks/useActor.ts": "Creates and manages a backend actor tied to Internet Identity using React Query.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides Internet Identity auth client, login state, and context provider.",
+  "frontend/src/index.css": "Global Valentine-themed OKLCH color scheme plus heart float animation keyframes.",
+  "frontend/src/main.tsx": "React app bootstrap with QueryClient and InternetIdentityProvider wrappers.",
+  "frontend/tailwind.config.js": "Tailwind configuration defining dark mode, content paths, extended color palette, typography, animations, and utility customizations.",
+  "project_state.json": "Project state describing requirements for a Valentine proposal webpage with Yes/No button behavior, celebration effects, and design constraints."
+}

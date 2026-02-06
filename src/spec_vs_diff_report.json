@@ -1,0 +1,67 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-05T11:09:03.065Z",
+  "summary": "Core Valentine proposal UI is implemented with centered layout, themed styling, a moving/animated No button, and a heart-based celebration overlay on Yes. However, some acceptance criteria are not met/verified from the diff (exact button labels, modal content/dismiss behavior), and the diff introduces unrequested backend/auth-related files and changes in immutable paths.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Two clearly visible buttons labeled exactly \"Yes\" and \"No\".",
+      "reason": "The diff shows the buttons rendered with extra text/emoji (\"Yes! 💖\" and \"No 😢\"), not exactly \"Yes\" and \"No\" as specified in the requirement/AC.",
+      "evidence": [
+        "frontend/src/components/ValentineProposalPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Show a popup/modal after clicking \"Yes\" that contains exactly: \"love u my billu can't wait to celebrate with u\" and can be dismissed (close/outside click/Escape).",
+      "reason": "The file containing the modal implementation is truncated before any Dialog rendering/content; the exact required note text and dismiss behavior are not visible/confirmable in the provided diff summary.",
+      "evidence": [
+        "frontend/src/components/ValentineProposalPage.tsx (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "The \"No\" button remains fully visible within the viewport after each move.",
+      "reason": "The new position is clamped to a container element’s bounds (using containerRect width/height), not explicitly to the viewport; the container is max-w-2xl/min-h-[500px] and may not match the viewport, so viewport visibility is not guaranteed from the shown code.",
+      "evidence": [
+        "frontend/src/components/ValentineProposalPage.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added a backend canister file even though backend is not required for this feature.",
+      "reason": "BuildRequest explicitly states backend is not required and to avoid introducing backend state unless necessary; the diff adds a new backend entry file.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Introduced/changed Internet Identity + actor/react-query infrastructure files, which are non-goals and also conflict with the stated immutablePaths constraint.",
+      "reason": "Non-goals include avoiding Internet Identity/auth; additionally, the request says not to modify files under immutablePaths (examples include these hooks and main.tsx). The diff adds these files under those paths.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/main.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/CelebrationOverlay.tsx",
+    "frontend/src/components/ValentineProposalPage.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

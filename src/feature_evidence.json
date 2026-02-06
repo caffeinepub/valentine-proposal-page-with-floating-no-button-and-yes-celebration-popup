@@ -1,0 +1,82 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-single-page-valentine-proposal-ui-that-prominently-asks-the-question-will-u-be-my-valentine-and-shows-two-large-buttons-yes-and-no",
+      "featureTitle": "Create a single-page Valentine proposal UI that prominently asks the question: \"Will u be my valentine\" and shows two large buttons: \"Yes\" and \"No\".",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/App.tsx",
+        "frontend/src/components/ValentineProposalPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-no-button-behavior-so-that-whenever-the-user-clicks-no-the-button-immediately-moves-floats-to-a-new-position-on-the-screen-remaining-fully-visible-within-the-viewport",
+      "featureTitle": "Implement the \"No\" button behavior so that whenever the user clicks \"No\", the button immediately moves/floats to a new position on the screen (remaining fully visible within the viewport).",
+      "files": [
+        "frontend/src/components/ValentineProposalPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-yes-flow-when-the-user-clicks-yes-display-a-celebration-effect-on-the-page-and-show-a-popup-modal-note-containing-exactly-love-u-my-billu-can-t-wait-to-celebrate-with-u",
+      "featureTitle": "Implement the \"Yes\" flow: when the user clicks \"Yes\", display a celebration effect on the page and show a popup/modal note containing exactly: \"love u my billu can't wait to celebrate with u\".",
+      "files": [
+        "frontend/src/components/CelebrationOverlay.tsx",
+        "frontend/src/components/ValentineProposalPage.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-cohesive-valentine-themed-visual-design-colors-typography-spacing-and-subtle-background-decoration-consistently-across-the-page-without-using-a-blue-purple-primary-palette",
+      "featureTitle": "Apply a cohesive Valentine-themed visual design (colors, typography, spacing, and subtle background/decoration) consistently across the page, without using a blue/purple primary palette.",
+      "files": [
+        "frontend/src/components/ValentineProposalPage.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Valentine proposal single-page UI (floating No + Yes celebration modal)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a single-page Valentine proposal view with the exact question text and two large Yes/No buttons in a centered, responsive layout.",
+      "acceptanceCriteria": [
+        "Landing view renders the exact question text: \"Will u be my valentine\".",
+        "Two clearly visible buttons labeled \"Yes\" and \"No\" are present on desktop and mobile viewports.",
+        "Layout is centered and responsive (no horizontal scrolling on common phone widths)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app root component that renders the single-page Valentine proposal UI (question + Yes/No buttons) with a centered responsive layout."
+        },
+        {
+          "path": "frontend/src/components/ValentineProposalPage.tsx",
+          "operation": "create",
+          "description": "Implement the main proposal page component containing the exact question text \"Will u be my valentine\" and two large action buttons; use shadcn-ui components (e.g., Button) to match the existing setup. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the ValentineProposalPage into the App render tree so it is the only view (no additional routing)."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Ensure the document title and base page metadata remain appropriate for the Valentine proposal single-page experience (no routing assumptions)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Make the No button move to a new in-viewport position with a smooth animated transition on every click.",
+      "acceptanceCriteria": [
+        "Clicking the \"No\" button causes it to change position immediately without reloading the page.",
+        "The \"No\" button does not move off-screen; it remains fully clickable and visible after each move.",
+        "The movement feels animated (e.g., smooth transition) rather than a jarring teleport."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ValentineProposalPage.tsx",
+          "operation": "modify",
+          "description": "Add stateful positioning for the \"No\" button (absolute positioning within a relative container), compute a new random position on each click, and clamp coordinates so the button remains fully visible and clickable within the viewport/container; apply Tailwind transition classes for smooth movement."
+        },
+        {
+          "path": "frontend/src/hooks/useFloatingNoButton.ts",
+          "operation": "create",
+          "description": "Create a small hook that encapsulates \"No\" button reposition logic (measuring button bounds via ref, generating/clamping next position, and exposing props/state for animated movement)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "On Yes click, show an in-page celebration effect and a dismissible popup/modal containing the exact note text.",
+      "acceptanceCriteria": [
+        "Clicking \"Yes\" triggers a visible celebration animation/effect (e.g., confetti/hearts) without navigating away.",
+        "A popup/modal appears after clicking \"Yes\" and contains the exact note text: \"love u my billu can't wait to celebrate with u\".",
+        "The popup/modal can be dismissed (e.g., close button and/or clicking outside, and Escape key).",
+        "After clicking \"Yes\", the UI remains stable and usable (no repeated state glitches when clicking again)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ValentineProposalPage.tsx",
+          "operation": "modify",
+          "description": "Implement the \"Yes\" click flow: trigger the celebration overlay and open a modal containing exactly: \"love u my billu can't wait to celebrate with u\"; ensure repeat clicks do not create conflicting state (idempotent open + restart animation behavior). Use shadcn-ui Dialog/Modal primitives for dismissal behaviors (overlay click + Escape). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/CelebrationOverlay.tsx",
+          "operation": "create",
+          "description": "Create a lightweight celebration overlay (e.g., animated hearts/confetti-like particles using Tailwind + CSS keyframes) that can be toggled on/off and optionally auto-stops after a short duration."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add any required global keyframes/utility classes to support the celebration effect (e.g., heart/confetti animations) while keeping styling consistent with Tailwind setup."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Apply a cohesive Valentine-themed design (warm romantic palette, consistent typography and spacing) across the page, avoiding a blue/purple primary palette.",
+      "acceptanceCriteria": [
+        "The page has a clearly intentional theme (e.g., warm romantic palette like reds/pinks/creams), consistent typography, and button styling.",
+        "Theme is applied consistently to the question, buttons, and popup/modal.",
+        "Design remains readable with sufficient contrast for the main text and buttons."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define/adjust global theme tokens (CSS variables used by Tailwind/shadcn) to a Valentine palette (reds/pinks/creams) and ensure primary/accents are not blue/purple; set base background styling that supports subtle decoration without harming readability."
+        },
+        {
+          "path": "frontend/src/components/ValentineProposalPage.tsx",
+          "operation": "modify",
+          "description": "Apply consistent Valentine-themed Tailwind styling (typography, spacing, button variants, subtle background/decoration) to the question, buttons, and modal content; ensure contrast and prevent horizontal scrolling on common phone widths. Use shadcn-ui components where appropriate (e.g., Button, Card/Dialog content). Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

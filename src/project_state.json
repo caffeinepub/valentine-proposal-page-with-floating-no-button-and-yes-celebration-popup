@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a simple Valentine’s proposal website with Yes/No buttons where the No button moves away on click, and selecting Yes triggers a celebration and a love note popup.",
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-page-valentine-proposal-ui-that-prominently-asks-the-question-will-u-be-my-valentine-and-shows-two-large-buttons-yes-and-no",
+      "title": "Create a single-page Valentine proposal UI that prominently asks the question: \"Will u be my valentine\" and shows two large buttons: \"Yes\" and \"No\".",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-no-button-behavior-so-that-whenever-the-user-clicks-no-the-button-immediately-moves-floats-to-a-new-position-on-the-screen-remaining-fully-visible-within-the-viewport",
+      "title": "Implement the \"No\" button behavior so that whenever the user clicks \"No\", the button immediately moves/floats to a new position on the screen (remaining fully visible within the viewport).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-yes-flow-when-the-user-clicks-yes-display-a-celebration-effect-on-the-page-and-show-a-popup-modal-note-containing-exactly-love-u-my-billu-can-t-wait-to-celebrate-with-u",
+      "title": "Implement the \"Yes\" flow: when the user clicks \"Yes\", display a celebration effect on the page and show a popup/modal note containing exactly: \"love u my billu can't wait to celebrate with u\".",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-valentine-themed-visual-design-colors-typography-spacing-and-subtle-background-decoration-consistently-across-the-page-without-using-a-blue-purple-primary-palette",
+      "title": "Apply a cohesive Valentine-themed visual design (colors, typography, spacing, and subtle background/decoration) consistently across the page, without using a blue/purple primary palette.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a Valentine proposal webpage asking “Will u be my valentine” with Yes/No buttons; clicking No makes the button float/move away automatically; clicking Yes shows a celebration and a popup note saying “love u my billu can't wait to celebrate with u”.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "gameProjectType": "none",
+  "projectName": "Valentine proposal page with floating No button and Yes celebration popup",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,102 @@
+{
+  "kind": "build_request",
+  "title": "Valentine proposal page with floating No button and Yes celebration popup",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a single-page Valentine proposal UI that prominently asks the question: \"Will u be my valentine\" and shows two large buttons: \"Yes\" and \"No\".",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Can u make a site asking for will u be my valentine with floating yes and no button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Landing view renders the exact question text: \"Will u be my valentine\".",
+        "Two clearly visible buttons labeled \"Yes\" and \"No\" are present on desktop and mobile viewports.",
+        "Layout is centered and responsive (no horizontal scrolling on common phone widths)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement the \"No\" button behavior so that whenever the user clicks \"No\", the button immediately moves/floats to a new position on the screen (remaining fully visible within the viewport).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "whenever u click on no it floats automatically"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking the \"No\" button causes it to change position immediately without reloading the page.",
+        "The \"No\" button does not move off-screen; it remains fully clickable and visible after each move.",
+        "The movement feels animated (e.g., smooth transition) rather than a jarring teleport."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement the \"Yes\" flow: when the user clicks \"Yes\", display a celebration effect on the page and show a popup/modal note containing exactly: \"love u my billu can't wait to celebrate with u\".",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "if u click on yes sites shows celebration and a note pop up saying love u my billu can't wait to celebrate with u"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking \"Yes\" triggers a visible celebration animation/effect (e.g., confetti/hearts) without navigating away.",
+        "A popup/modal appears after clicking \"Yes\" and contains the exact note text: \"love u my billu can't wait to celebrate with u\".",
+        "The popup/modal can be dismissed (e.g., close button and/or clicking outside, and Escape key).",
+        "After clicking \"Yes\", the UI remains stable and usable (no repeated state glitches when clicking again)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Apply a cohesive Valentine-themed visual design (colors, typography, spacing, and subtle background/decoration) consistently across the page, without using a blue/purple primary palette.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The page has a clearly intentional theme (e.g., warm romantic palette like reds/pinks/creams), consistent typography, and button styling.",
+        "Theme is applied consistently to the question, buttons, and popup/modal.",
+        "Design remains readable with sufficient contrast for the main text and buttons."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend must use the existing React + TypeScript + Tailwind + shadcn UI setup; compose shadcn components rather than editing read-only UI sources.",
+    "Do not modify any files under frontend immutablePaths (e.g., frontend/src/hooks/useInternetIdentity.ts[x], frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui).",
+    "Backend is not required for this feature; avoid introducing backend state unless necessary."
+  ],
+  "nonGoals": [
+    "User accounts or authentication (Internet Identity).",
+    "Persisting responses (storing who clicked Yes/No) to the backend.",
+    "Multi-page routing, dashboards, or admin panels.",
+    "Third-party integrations (analytics, email, social sharing)."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

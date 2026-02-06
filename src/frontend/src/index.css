@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 1rem;
+        /* Valentine's Day Theme - Light Mode */
+        --background: 0.98 0.015 15;
+        --foreground: 0.25 0.08 15;
+        --card: 1 0.01 15;
+        --card-foreground: 0.25 0.08 15;
+        --popover: 1 0.01 15;
+        --popover-foreground: 0.25 0.08 15;
+        --primary: 0.55 0.22 15;
+        --primary-foreground: 0.98 0.01 15;
+        --secondary: 0.95 0.02 15;
+        --secondary-foreground: 0.45 0.18 15;
+        --muted: 0.96 0.015 15;
+        --muted-foreground: 0.55 0.08 15;
+        --accent: 0.92 0.03 15;
+        --accent-foreground: 0.45 0.18 15;
+        --destructive: 0.55 0.22 15;
+        --destructive-foreground: 0.98 0.01 15;
+        --border: 0.90 0.02 15;
+        --input: 0.90 0.02 15;
+        --ring: 0.55 0.22 15;
+        --chart-1: 0.60 0.20 15;
+        --chart-2: 0.65 0.18 340;
+        --chart-3: 0.70 0.15 25;
+        --chart-4: 0.55 0.22 350;
+        --chart-5: 0.50 0.20 10;
+    }
+
+    .dark {
+        /* Valentine's Day Theme - Dark Mode */
+        --background: 0.15 0.05 15;
+        --foreground: 0.95 0.015 15;
+        --card: 0.20 0.06 15;
+        --card-foreground: 0.95 0.015 15;
+        --popover: 0.18 0.06 15;
+        --popover-foreground: 0.95 0.015 15;
+        --primary: 0.65 0.20 15;
+        --primary-foreground: 0.15 0.05 15;
+        --secondary: 0.25 0.06 15;
+        --secondary-foreground: 0.95 0.015 15;
+        --muted: 0.25 0.06 15;
+        --muted-foreground: 0.65 0.08 15;
+        --accent: 0.35 0.10 15;
+        --accent-foreground: 0.95 0.015 15;
+        --destructive: 0.60 0.22 15;
+        --destructive-foreground: 0.95 0.015 15;
+        --border: 0.30 0.08 15;
+        --input: 0.30 0.08 15;
+        --ring: 0.55 0.18 15;
+        --chart-1: 0.55 0.20 15;
+        --chart-2: 0.60 0.18 340;
+        --chart-3: 0.65 0.15 25;
+        --chart-4: 0.50 0.22 350;
+        --chart-5: 0.45 0.20 10;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+@layer utilities {
+    @keyframes float-up {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 0;
+        }
+        10% {
+            opacity: 0.8;
+        }
+        90% {
+            opacity: 0.8;
+        }
+        100% {
+            transform: translateY(-100vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    .animate-float-up {
+        animation: float-up 4s ease-in-out forwards;
+    }
+}
